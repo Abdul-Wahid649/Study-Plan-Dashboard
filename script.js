@@ -474,6 +474,7 @@ renderTasks();
 
 
 
+
 // =========================
 // Sidebar Navigation
 // =========================
@@ -488,7 +489,10 @@ sidebarLinks.forEach((link) => {
     const targetId = this.getAttribute("href");
     const targetSection = document.querySelector(targetId);
 
-    if (!targetSection) return;
+    if (!targetSection) {
+      console.log("Section not found:", targetId);
+      return;
+    }
 
     // Update active link
     sidebarLinks.forEach((item) => {
@@ -499,34 +503,37 @@ sidebarLinks.forEach((link) => {
     this.classList.add("active", "bg-primary", "text-white");
     this.classList.remove("text-white-50");
 
+    // Scroll function
+    const scrollToSection = () => {
+      const sectionPosition =
+        targetSection.getBoundingClientRect().top + window.scrollY - 20;
+
+      window.scrollTo({
+        top: sectionPosition,
+        behavior: "smooth"
+      });
+    };
+
     // Mobile navigation
     if (window.innerWidth < 768) {
-      const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(sidebarMenu);
+      const offcanvas =
+        bootstrap.Offcanvas.getOrCreateInstance(sidebarMenu);
 
-      offcanvas.hide();
+      if (sidebarMenu.classList.contains("show")) {
+        sidebarMenu.addEventListener(
+          "hidden.bs.offcanvas",
+          scrollToSection,
+          { once: true }
+        );
 
-      // Wait until sidebar completely closes
-      sidebarMenu.addEventListener(
-        "hidden.bs.offcanvas",
-        function handleSidebarClose() {
-          sidebarMenu.removeEventListener(
-            "hidden.bs.offcanvas",
-            handleSidebarClose
-          );
-
-          targetSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
-      );
+        offcanvas.hide();
+      } else {
+        scrollToSection();
+      }
 
     } else {
       // Desktop navigation
-      targetSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      scrollToSection();
     }
   });
 });
