@@ -470,3 +470,56 @@ saveTaskBtn.addEventListener("click", saveTask);
 
 updateTimerDisplay();
 renderTasks();
+
+
+
+// =========================
+// Sidebar Navigation
+// =========================
+
+const sidebarLinks = document.querySelectorAll(".js-nav-link");
+const sidebarMenu = document.getElementById("sidebarMenu");
+
+sidebarLinks.forEach((link) => {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    const targetId = this.getAttribute("href");
+    const targetSection = document.querySelector(targetId);
+
+    if (!targetSection) {
+      console.log("Section not found:", targetId);
+      return;
+    }
+
+    // Close mobile sidebar if open
+    if (
+      window.innerWidth < 768 &&
+      sidebarMenu.classList.contains("show")
+    ) {
+      const offcanvas = bootstrap.Offcanvas.getInstance(sidebarMenu);
+
+      if (offcanvas) {
+        offcanvas.hide();
+      }
+    }
+
+    // Scroll to selected section
+    setTimeout(() => {
+      targetSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 200);
+
+    // Update active link
+    sidebarLinks.forEach((item) => {
+      item.classList.remove("active", "bg-primary", "text-white");
+      item.classList.add("text-white-50");
+    });
+
+    this.classList.add("active", "bg-primary", "text-white");
+    this.classList.remove("text-white-50");
+  });
+});
+
