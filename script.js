@@ -473,6 +473,7 @@ renderTasks();
 
 
 
+
 // =========================
 // Sidebar Navigation
 // =========================
@@ -487,30 +488,7 @@ sidebarLinks.forEach((link) => {
     const targetId = this.getAttribute("href");
     const targetSection = document.querySelector(targetId);
 
-    if (!targetSection) {
-      console.log("Section not found:", targetId);
-      return;
-    }
-
-    // Close mobile sidebar if open
-    if (
-      window.innerWidth < 768 &&
-      sidebarMenu.classList.contains("show")
-    ) {
-      const offcanvas = bootstrap.Offcanvas.getInstance(sidebarMenu);
-
-      if (offcanvas) {
-        offcanvas.hide();
-      }
-    }
-
-    // Scroll to selected section
-    setTimeout(() => {
-      targetSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }, 200);
+    if (!targetSection) return;
 
     // Update active link
     sidebarLinks.forEach((item) => {
@@ -520,6 +498,35 @@ sidebarLinks.forEach((link) => {
 
     this.classList.add("active", "bg-primary", "text-white");
     this.classList.remove("text-white-50");
+
+    // Mobile navigation
+    if (window.innerWidth < 768) {
+      const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(sidebarMenu);
+
+      offcanvas.hide();
+
+      // Wait until sidebar completely closes
+      sidebarMenu.addEventListener(
+        "hidden.bs.offcanvas",
+        function handleSidebarClose() {
+          sidebarMenu.removeEventListener(
+            "hidden.bs.offcanvas",
+            handleSidebarClose
+          );
+
+          targetSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        }
+      );
+
+    } else {
+      // Desktop navigation
+      targetSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
   });
 });
-
