@@ -12,6 +12,10 @@ html {
   scroll-behavior: smooth;
 }
 
-section {
+#dashboard,
+#tasks,
+#calendar,
+#pomodoro,
+#study-progress {
   scroll-margin-top: 20px;
 }

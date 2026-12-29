@@ -1,474 +1,590 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPlan | Student Dashboard</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyPlan | Student Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css" />
-</head>
+  <body>
+    <div class="container-fluid" id="dashboard">
+      <div class="row">
+        <!-- Sidebar -->
 
-<body>
-  <div class="container-fluid" id="dashboard">
-    <div class="row">
-      <!-- Sidebar -->
+        <aside
+          class="col-md-3 col-lg-2 offcanvas-md offcanvas-start bg-dark min-vh-100 p-0 sidebar"
+          tabindex="-1"
+          id="sidebarMenu"
+        >
+          <div class="offcanvas-header p-4">
+            <h3 class="text-white fw-bold mb-0">StudyPlan</h3>
 
-      
-<aside class="col-md-3 col-lg-2 offcanvas-md offcanvas-start bg-dark min-vh-100 p-0 sidebar"
-  tabindex="-1" id="sidebarMenu">
-
-  <!-- Sidebar Header -->
-  <div class="offcanvas-header p-4">
-    <h3 class="text-white fw-bold mb-0">StudyPlan</h3>
-
-    <button type="button" class="btn-close btn-close-white"
-      data-bs-dismiss="offcanvas"
-      data-bs-target="#sidebarMenu"
-      aria-label="Close"></button>
-  </div>
-
-  <!-- Navigation -->
-  <div class="offcanvas-body d-flex flex-column p-4 pt-2">
-    <h3 class="text-white fw-bold mb-5 d-none d-md-block">
-      StudyPlan
-    </h3>
-
-    <nav>
-      <ul class="nav flex-column gap-2">
-
-        <li class="nav-item">
-          <a href="#dashboard"
-            class="nav-link active bg-primary text-white rounded-3">
-            Dashboard
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a href="#tasks" class="nav-link text-white-50 rounded-3">
-            My Tasks
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a href="#calendar" class="nav-link text-white-50 rounded-3">
-            Calendar
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a href="#pomodoro" class="nav-link text-white-50 rounded-3">
-            Pomodoro
-          </a>
-        </li>
-
-        <li class="nav-item">
-          <a href="#resources" class="nav-link text-white-50 rounded-3">
-            Resources
-          </a>
-        </li>
-
-      </ul>
-    </nav>
-  </div>
-</aside>
-
-
-      <!-- Main Content -->
-      <main class="col-md-9 col-lg-10 bg-light p-3 p-lg-5">
-        <main class="col-12 bg-light">
-          <div class="d-flex d-md-none align-items-center justify-content-between mb-4">
-            <h4 class="fw-bold mb-0 text-dark">StudyPlan</h4>
-
-            <button class="btn btn-dark rounded-3 px-2.5 py-1  d-flex align-items-center gap-2" type="button"
-              data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu">
-              <span class="fs-1">&#9776;</span>
-            </button>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="offcanvas"
+              data-bs-target="#sidebarMenu"
+              aria-label="Close"
+            ></button>
           </div>
 
-          <!-- Welcome Header -->
-          <div class="d-flex justify-content-between align-items-center flex-wrap-reverse gap-3 mb-4">
-            <div>
-              <h2 class="fw-bold text-dark mb-1">Good Morning!</h2>
-              <p class="text-secondary mb-0">
-                Welcome back! Here's your study overview.
-              </p>
-            </div>
+          <div class="offcanvas-body d-flex flex-column p-4 pt-2">
+            <h3 class="text-white fw-bold mb-5 d-none d-md-block">StudyPlan</h3>
 
-            <div class="d-flex align-items-center gap-2 flex-row-reverse flex-lg-row">
-              <div class="text-lg-end">
-                <h6 class="fw-semibold mb-0">Student</h6>
-                <small class="text-secondary">Software Engineering</small>
-              </div>
-              <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
-                style="width: 42px; height: 42px">
-                S
-              </div>
-            </div>
+            <nav>
+              <ul class="nav flex-column gap-2">
+                <li class="nav-item">
+                  <a
+                    href="#dashboard"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebarMenu"
+                    class="nav-link active bg-primary text-white rounded-3"
+                  >
+                    Dashboard
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a
+                    href="#tasks"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebarMenu"
+                    class="nav-link text-white-50 rounded-3"
+                  >
+                    My Tasks
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a
+                    href="#calendar"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebarMenu"
+                    class="nav-link text-white-50 rounded-3"
+                  >
+                    Calendar
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a
+                    href="#pomodoro"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebarMenu"
+                    class="nav-link text-white-50 rounded-3"
+                  >
+                    Pomodoro
+                  </a>
+                </li>
+
+                <li class="nav-item">
+                  <a
+                    href="#study-progress"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebarMenu"
+                    class="nav-link text-white-50 rounded-3"
+                  >
+                    Study Progress
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
+        </aside>
 
+        <!-- Main Content -->
+        <main class="col-md-9 col-lg-10 bg-light p-3 p-lg-5">
+          <div class="col-12 bg-light">
+            <div
+              class="d-flex d-md-none align-items-center justify-content-between mb-4"
+            >
+              <h4 class="fw-bold mb-0 text-dark">StudyPlan</h4>
 
-          
-<!-- Summary Cards -->
-<div class="row g-3">
+              <button
+                class="btn btn-dark rounded-3 px-2.5 py-1 d-flex align-items-center gap-2"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#sidebarMenu"
+                aria-controls="sidebarMenu"
+              >
+                <span class="fs-1">&#9776;</span>
+              </button>
+            </div>
 
-  <!-- Total Tasks -->
-  <div class="col-6 col-xl-4">
-    <div class="card border-0 shadow-sm rounded-4 h-100">
-      <div class="card-body p-4">
-        <p class="text-secondary mb-2">Total Tasks</p>
-        <h2 class="fw-bold mb-1" id="summaryTotalTasks">0</h2>
-        <small class="text-success">Your planned tasks</small>
-      </div>
-    </div>
-  </div>
+            <!-- Welcome Header -->
+            <div
+              class="d-flex justify-content-between align-items-center flex-wrap-reverse gap-3 mb-4"
+            >
+              <div>
+                <h2 class="fw-bold text-dark mb-1">Good Morning!</h2>
+                <p class="text-secondary mb-0">
+                  Welcome back! Here's your study overview.
+                </p>
+              </div>
 
-  <!-- Completed Tasks -->
-  <div class="col-6 col-xl-4">
-    <div class="card border-0 shadow-sm rounded-4 h-100">
-      <div class="card-body p-4">
-        <p class="text-secondary mb-2">Completed Tasks</p>
-        <h2 class="fw-bold mb-1" id="summaryCompletedTasks">0</h2>
-        <small class="text-success">Tasks completed</small>
-      </div>
-    </div>
-  </div>
-
-  <!-- Study Hours -->
-  <div class="col-6 col-xl-4">
-    <div class="card border-0 shadow-sm rounded-4 h-100">
-      <div class="card-body p-4">
-        <p class="text-secondary mb-2">Study Hours</p>
-        <h2 class="fw-bold mb-1" id="summaryStudyHours">0</h2>
-        <small class="text-primary">Hours studied today</small>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sessions Completed -->
-  <div class="col-6 col-xl-4">
-    <div class="card border-0 shadow-sm rounded-4 h-100">
-      <div class="card-body p-4">
-        <p class="text-secondary mb-2">Sessions Completed</p>
-        <h2 class="fw-bold mb-1" id="dailySessions">0</h2>
-        <small class="text-primary">Today's focus sessions</small>
-      </div>
-    </div>
-  </div>
-
-  <!-- Minutes Studied -->
-  <div class="col-6 col-xl-4">
-    <div class="card border-0 shadow-sm rounded-4 h-100">
-      <div class="card-body p-4">
-        <p class="text-secondary mb-2">Minutes Studied</p>
-        <h2 class="fw-bold mb-1" id="dailyMinutes">0</h2>
-        <small class="text-primary">Total minutes today</small>
-      </div>
-    </div>
-  </div>
-
-  <!-- Study Streak -->
-  <div class="col-6 col-xl-4">
-    <div class="card border-0 shadow-sm rounded-4 h-100">
-      <div class="card-body p-4">
-        <p class="text-secondary mb-2">Study Streak</p>
-        <h2 class="fw-bold mb-1">
-          <span id="studyStreak">0</span>
-          <small class="fs-6">Days 🔥</small>
-        </h2>
-        <small class="text-success" id="streakMessage">
-          Start your study streak!
-        </small>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-
-          <!-- Today's Tasks & Study Progress -->
-          <div class="row g-4 mt-2">
-
-            <!-- Today's Tasks -->
-            <div class="col-lg-7" id="tasks">
-              <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-
-                  <div class="d-flex justify-content-between align-items-center mb-4">
-                    <div>
-                      <h5 class="fw-bold mb-1">Today's Tasks</h5>
-                      <p class="text-secondary small mb-0">
-                        Manage your daily study tasks
-                      </p>
-                    </div>
-
-                    <button class="btn btn-primary btn-sm rounded-3" id="addTaskBtn">
-                      + Add Task
-                    </button>
-                  </div>
-
-                  <!-- Add Task Input -->
-                  <!-- Add Task Input -->
-                  <div class="mb-3 d-none" id="taskInputGroup">
-                    <input type="text" class="form-control rounded-3 mb-2" id="taskInput"
-                      placeholder="Enter a new task...">
-
-                    <button type="button" class="btn btn-primary rounded-3 text-center w-100" id="saveTaskBtn">
-                      Add
-                    </button>
-                  </div>
-
-                  <!-- Task List -->
-                  <div id="taskList">
-
-                    <p id="emptyMessage" class="text-muted text-center py-4 mb-0">
-                      No tasks yet. Add your first task!
-                    </p>
-
-                  </div>
-
+              <div
+                class="d-flex align-items-center gap-2 flex-row-reverse flex-lg-row"
+              >
+                <div class="text-lg-end">
+                  <h6 class="fw-semibold mb-0">Student</h6>
+                  <small class="text-secondary">Software Engineering</small>
+                </div>
+                <div
+                  class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                  style="width: 42px; height: 42px"
+                >
+                  S
                 </div>
               </div>
             </div>
 
-            <!-- Study Progress -->
-            <div class="col-lg-5">
-              <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-
-                  <h5 class="fw-bold mb-1">Study Progress</h5>
-                  <p class="text-secondary small mb-4">
-                    Your weekly learning progress
-                  </p>
-
-                  <!-- JavaScript Progress -->
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-medium">JavaScript</span>
-                      <span class="text-secondary">75%</span>
-                    </div>
-
-                    <div class="progress" role="progressbar" aria-label="JavaScript progress" aria-valuenow="75"
-                      aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar bg-primary" style="width: 75%"></div>
-                    </div>
+            <!-- Summary Cards -->
+            <div class="row g-3">
+              <!-- Total Tasks -->
+              <div class="col-6 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="text-secondary mb-2">Total Tasks</p>
+                    <h2 class="fw-bold mb-1" id="summaryTotalTasks">0</h2>
+                    <small class="text-success">Your planned tasks</small>
                   </div>
+                </div>
+              </div>
 
-                  <!-- Bootstrap Progress -->
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-medium">Bootstrap</span>
-                      <span class="text-secondary">60%</span>
-                    </div>
-
-                    <div class="progress" role="progressbar" aria-label="Bootstrap progress" aria-valuenow="60"
-                      aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar bg-success" style="width: 60%"></div>
-                    </div>
+              <!-- Completed Tasks -->
+              <div class="col-6 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="text-secondary mb-2">Completed Tasks</p>
+                    <h2 class="fw-bold mb-1" id="summaryCompletedTasks">0</h2>
+                    <small class="text-success">Tasks completed</small>
                   </div>
+                </div>
+              </div>
 
-                  <!-- Computer Science Progress -->
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="fw-medium">Computer Science</span>
-                      <span class="text-secondary">45%</span>
-                    </div>
-
-                    <div class="progress" role="progressbar" aria-label="Computer Science progress" aria-valuenow="45"
-                      aria-valuemin="0" aria-valuemax="100">
-                      <div class="progress-bar bg-warning" style="width: 45%"></div>
-                    </div>
+              <!-- Study Hours -->
+              <div class="col-6 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="text-secondary mb-2">Study Hours</p>
+                    <h2 class="fw-bold mb-1" id="summaryStudyHours">0</h2>
+                    <small class="text-primary">Hours studied today</small>
                   </div>
-                  <!-- Overall Task Progress -->
-                  <div class="mb-4">
-                    <h6 class="fw-bold mb-3">Overall Task Progress</h6>
+                </div>
+              </div>
 
-                    <div class="d-flex justify-content-between mb-2">
-                      <span class="text-secondary small">Completed Tasks</span>
-                      <span class="fw-semibold" id="taskProgressText">0%</span>
-                    </div>
-
-                    <div class="progress" role="progressbar" aria-label="Overall task progress" aria-valuenow="0"
-                      aria-valuemin="0" aria-valuemax="100" id="taskProgressBar">
-                      <div class="progress-bar bg-info" id="taskProgressFill" style="width: 0%"></div>
-                    </div>
-
-                    <div class="d-flex justify-content-between mt-3">
-                      <span class="small text-secondary">
-                        Total: <strong id="totalTasks">0</strong>
-                      </span>
-
-                      <span class="small text-secondary">
-                        Completed: <strong id="completedTasks">0</strong>
-                      </span>
-
-                      <span class="small text-secondary">
-                        Pending: <strong id="pendingTasks">0</strong>
-                      </span>
-                    </div>
+              <!-- Sessions Completed -->
+              <div class="col-6 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="text-secondary mb-2">Sessions Completed</p>
+                    <h2 class="fw-bold mb-1" id="dailySessions">0</h2>
+                    <small class="text-primary">Today's focus sessions</small>
                   </div>
-                  <hr>
+                </div>
+              </div>
 
-                  <!-- Weekly Goal -->
-                  <!-- Weekly Goal -->
-                  <div class="mb-4">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                      <h6 class="fw-semibold mb-0">Weekly Goal</h6>
-                      <strong id="weeklyGoalText">0 / 10 Hours</strong>
-                    </div>
+              <!-- Minutes Studied -->
+              <div class="col-6 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="text-secondary mb-2">Minutes Studied</p>
+                    <h2 class="fw-bold mb-1" id="dailyMinutes">0</h2>
+                    <small class="text-primary">Total minutes today</small>
+                  </div>
+                </div>
+              </div>
 
-                    <div class="progress" style="height: 10px;">
-                      <div id="weeklyGoalProgressFill" class="progress-bar bg-success" role="progressbar"
-                        style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-
-                    <small class="text-secondary" id="weeklyGoalProgressText">
-                      0% completed this week
+              <!-- Study Streak -->
+              <div class="col-6 col-xl-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <p class="text-secondary mb-2">Study Streak</p>
+                    <h2 class="fw-bold mb-1">
+                      <span id="studyStreak">0</span>
+                      <small class="fs-6">Days 🔥</small>
+                    </h2>
+                    <small class="text-success" id="streakMessage">
+                      Start your study streak!
                     </small>
                   </div>
-
                 </div>
               </div>
             </div>
 
-          </div>
+            <!-- Today's Tasks & Study Progress -->
+            <div class="row g-4 mt-2">
+              <!-- Today's Tasks -->
+              <div class="col-lg-7" id="tasks">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-4"
+                    >
+                      <div>
+                        <h5 class="fw-bold mb-1">Today's Tasks</h5>
+                        <p class="text-secondary small mb-0">
+                          Manage your daily study tasks
+                        </p>
+                      </div>
 
+                      <button
+                        class="btn btn-primary btn-sm rounded-3"
+                        id="addTaskBtn"
+                      >
+                        + Add Task
+                      </button>
+                    </div>
 
-          <!-- Calendar & Pomodoro -->
+                    <!-- Add Task Input -->
+                    <!-- Add Task Input -->
+                    <div class="mb-3 d-none" id="taskInputGroup">
+                      <input
+                        type="text"
+                        class="form-control rounded-3 mb-2"
+                        id="taskInput"
+                        placeholder="Enter a new task..."
+                      />
 
-          <div class="row g-4 mt-2">
+                      <button
+                        type="button"
+                        class="btn btn-primary rounded-3 text-center w-100"
+                        id="saveTaskBtn"
+                      >
+                        Add
+                      </button>
+                    </div>
 
-            <!-- Upcoming Schedule -->
-            <div class="col-lg-7">
-              <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-
-                  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-                    <div>
-                      <h5 class="fw-bold mb-1">Upcoming Schedule</h5>
-                      <p class="text-secondary small mb-0">
-                        Your upcoming study sessions
+                    <!-- Task List -->
+                    <div id="taskList">
+                      <p
+                        id="emptyMessage"
+                        class="text-muted text-center py-4 mb-0"
+                      >
+                        No tasks yet. Add your first task!
                       </p>
                     </div>
-
-                    <button class="btn btn-outline-primary btn-sm rounded-3">
-                      View Calendar
-                    </button>
                   </div>
+                </div>
+              </div>
 
-                  <!-- Schedule 1 -->
-                  <div class="d-flex align-items-center gap-3 border-bottom py-3">
-                    <div class="bg-primary-subtle text-primary rounded-3 p-3 text-center flex-shrink-0">
-                      <h5 class="fw-bold mb-0">25</h5>
-                      <small>DEC</small>
+              <!-- Study Progress -->
+              <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1">Study Progress</h5>
+                    <p class="text-secondary small mb-4">
+                      Your weekly learning progress
+                    </p>
+
+                    <!-- JavaScript Progress -->
+                    <div class="mb-4">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="fw-medium">JavaScript</span>
+                        <span class="text-secondary">75%</span>
+                      </div>
+
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        aria-label="JavaScript progress"
+                        aria-valuenow="75"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="progress-bar bg-primary"
+                          style="width: 75%"
+                        ></div>
+                      </div>
                     </div>
 
-                    <div class="flex-grow-1">
-                      <h6 class="fw-semibold mb-1">JavaScript Project</h6>
-                      <small class="text-secondary">HTML, CSS & JavaScript</small>
+                    <!-- Bootstrap Progress -->
+                    <div class="mb-4">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="fw-medium">Bootstrap</span>
+                        <span class="text-secondary">60%</span>
+                      </div>
+
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        aria-label="Bootstrap progress"
+                        aria-valuenow="60"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="progress-bar bg-success"
+                          style="width: 60%"
+                        ></div>
+                      </div>
                     </div>
 
-                    <small class="text-secondary text-nowrap">10:00 AM</small>
+                    <!-- Computer Science Progress -->
+                    <div class="mb-4">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="fw-medium">Computer Science</span>
+                        <span class="text-secondary">45%</span>
+                      </div>
+
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        aria-label="Computer Science progress"
+                        aria-valuenow="45"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="progress-bar bg-warning"
+                          style="width: 45%"
+                        ></div>
+                      </div>
+                    </div>
+                    <!-- Overall Task Progress -->
+                    <div class="mb-4">
+                      <h6 class="fw-bold mb-3">Overall Task Progress</h6>
+
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small"
+                          >Completed Tasks</span
+                        >
+                        <span class="fw-semibold" id="taskProgressText"
+                          >0%</span
+                        >
+                      </div>
+
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        aria-label="Overall task progress"
+                        aria-valuenow="0"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        id="taskProgressBar"
+                      >
+                        <div
+                          class="progress-bar bg-info"
+                          id="taskProgressFill"
+                          style="width: 0%"
+                        ></div>
+                      </div>
+
+                      <div class="d-flex justify-content-between mt-3">
+                        <span class="small text-secondary">
+                          Total: <strong id="totalTasks">0</strong>
+                        </span>
+
+                        <span class="small text-secondary">
+                          Completed: <strong id="completedTasks">0</strong>
+                        </span>
+
+                        <span class="small text-secondary">
+                          Pending: <strong id="pendingTasks">0</strong>
+                        </span>
+                      </div>
+                    </div>
+                    <hr />
+
+                    <!-- Weekly Goal -->
+                    <!-- Weekly Goal -->
+                    <div class="mb-4">
+                      <div
+                        class="d-flex justify-content-between align-items-center mb-2"
+                      >
+                        <h6 class="fw-semibold mb-0">Weekly Goal</h6>
+                        <strong id="weeklyGoalText">0 / 10 Hours</strong>
+                      </div>
+
+                      <div class="progress" style="height: 10px">
+                        <div
+                          id="weeklyGoalProgressFill"
+                          class="progress-bar bg-success"
+                          role="progressbar"
+                          style="width: 0%"
+                          aria-valuenow="0"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        ></div>
+                      </div>
+
+                      <small class="text-secondary" id="weeklyGoalProgressText">
+                        0% completed this week
+                      </small>
+                    </div>
                   </div>
-
-                  <!-- Schedule 2 -->
-                  <div class="d-flex align-items-center gap-3 border-bottom py-3">
-                    <div class="bg-success-subtle text-success rounded-3 p-3 text-center flex-shrink-0">
-                      <h5 class="fw-bold mb-0">26</h5>
-                      <small>DEC</small>
-                    </div>
-
-                    <div class="flex-grow-1">
-                      <h6 class="fw-semibold mb-1">Dashboard Development</h6>
-                      <small class="text-secondary">Bootstrap Components</small>
-                    </div>
-
-                    <small class="text-secondary text-nowrap">11:00 AM</small>
-                  </div>
-
-                  <!-- Schedule 3 -->
-                  <div class="d-flex align-items-center gap-3 py-3">
-                    <div class="bg-warning-subtle text-warning rounded-3 p-3 text-center flex-shrink-0">
-                      <h5 class="fw-bold mb-0">27</h5>
-                      <small>DEC</small>
-                    </div>
-
-                    <div class="flex-grow-1">
-                      <h6 class="fw-semibold mb-1">Project Review</h6>
-                      <small class="text-secondary">Testing & Improvements</small>
-                    </div>
-
-                    <small class="text-secondary text-nowrap">2:00 PM</small>
-                  </div>
-
                 </div>
               </div>
             </div>
 
-            <!-- Pomodoro Timer -->
-            <div class="col-lg-5" id="pomodoro">
-              <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4 text-center">
+            <!-- Calendar & Pomodoro -->
 
-                  <h5 class="fw-bold mb-1">Pomodoro Timer</h5>
-                  <p class="text-secondary small mb-4">
-                    Stay focused and manage your study time
-                  </p>
+            <div class="row g-4 mt-2">
+              <!-- Upcoming Schedule -->
+              <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4">
+                    <div
+                      class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2"
+                    >
+                      <div>
+                        <h5 class="fw-bold mb-1">Upcoming Schedule</h5>
+                        <p class="text-secondary small mb-0">
+                          Your upcoming study sessions
+                        </p>
+                      </div>
 
-                  <!-- Timer Circle -->
-                  <div
-                    class="rounded-circle border border-4 border-primary d-flex flex-column align-items-center justify-content-center mx-auto mb-4 flex-shrink-0"
-                    style="width: 180px; height: 180px;">
-                    <h1 class="fw-bold mb-0" id="timerDisplay">2:00</h1>
-                    <small class="text-secondary">Focus Session</small>
+                      <button class="btn btn-outline-primary btn-sm rounded-3">
+                        View Calendar
+                      </button>
+                    </div>
+
+                    <!-- Schedule 1 -->
+                    <div
+                      class="d-flex align-items-center gap-3 border-bottom py-3"
+                    >
+                      <div
+                        class="bg-primary-subtle text-primary rounded-3 p-3 text-center flex-shrink-0"
+                      >
+                        <h5 class="fw-bold mb-0">25</h5>
+                        <small>DEC</small>
+                      </div>
+
+                      <div class="flex-grow-1">
+                        <h6 class="fw-semibold mb-1">JavaScript Project</h6>
+                        <small class="text-secondary"
+                          >HTML, CSS & JavaScript</small
+                        >
+                      </div>
+
+                      <small class="text-secondary text-nowrap">10:00 AM</small>
+                    </div>
+
+                    <!-- Schedule 2 -->
+                    <div
+                      class="d-flex align-items-center gap-3 border-bottom py-3"
+                    >
+                      <div
+                        class="bg-success-subtle text-success rounded-3 p-3 text-center flex-shrink-0"
+                      >
+                        <h5 class="fw-bold mb-0">26</h5>
+                        <small>DEC</small>
+                      </div>
+
+                      <div class="flex-grow-1">
+                        <h6 class="fw-semibold mb-1">Dashboard Development</h6>
+                        <small class="text-secondary"
+                          >Bootstrap Components</small
+                        >
+                      </div>
+
+                      <small class="text-secondary text-nowrap">11:00 AM</small>
+                    </div>
+
+                    <!-- Schedule 3 -->
+                    <div class="d-flex align-items-center gap-3 py-3">
+                      <div
+                        class="bg-warning-subtle text-warning rounded-3 p-3 text-center flex-shrink-0"
+                      >
+                        <h5 class="fw-bold mb-0">27</h5>
+                        <small>DEC</small>
+                      </div>
+
+                      <div class="flex-grow-1">
+                        <h6 class="fw-semibold mb-1">Project Review</h6>
+                        <small class="text-secondary"
+                          >Testing & Improvements</small
+                        >
+                      </div>
+
+                      <small class="text-secondary text-nowrap">2:00 PM</small>
+                    </div>
                   </div>
+                </div>
+              </div>
 
-                  <!-- Timer Buttons -->
-                  <div class="d-flex flex-wrap justify-content-center gap-2">
-                    <button class="btn btn-primary rounded-3 px-3" id="startTimer">
-                      Start
-                    </button>
+              <!-- Pomodoro Timer -->
+              <div class="col-lg-5" id="pomodoro">
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+                  <div class="card-body p-4 text-center">
+                    <h5 class="fw-bold mb-1">Pomodoro Timer</h5>
+                    <p class="text-secondary small mb-4">
+                      Stay focused and manage your study time
+                    </p>
 
-                    <button class="btn btn-outline-secondary rounded-3 px-3" id="pauseTimer">
-                      Pause
-                    </button>
+                    <!-- Timer Circle -->
+                    <div
+                      class="rounded-circle border border-4 border-primary d-flex flex-column align-items-center justify-content-center mx-auto mb-4 flex-shrink-0"
+                      style="width: 180px; height: 180px"
+                    >
+                      <h1 class="fw-bold mb-0" id="timerDisplay">2:00</h1>
+                      <small class="text-secondary">Focus Session</small>
+                    </div>
 
-                    <button class="btn btn-outline-danger rounded-3 px-3" id="resetTimer">
-                      Reset
-                    </button>
+                    <!-- Timer Buttons -->
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                      <button
+                        class="btn btn-primary rounded-3 px-3"
+                        id="startTimer"
+                      >
+                        Start
+                      </button>
+
+                      <button
+                        class="btn btn-outline-secondary rounded-3 px-3"
+                        id="pauseTimer"
+                      >
+                        Pause
+                      </button>
+
+                      <button
+                        class="btn btn-outline-danger rounded-3 px-3"
+                        id="resetTimer"
+                      >
+                        Reset
+                      </button>
+                    </div>
+
+                    <p class="text-secondary small mt-4 mb-0">
+                      Focus for 2 minutes, then take a short break.
+                    </p>
                   </div>
-
-                  <p class="text-secondary small mt-4 mb-0">
-                    Focus for 2 minutes, then take a short break.
-                  </p>
-
                 </div>
               </div>
             </div>
-
           </div>
-
-
         </main>
-      </main>
+      </div>
     </div>
-  </div>
 
-  <!-- Bootstrap JavaScript -->
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-    crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
-    integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
-    crossorigin="anonymous"></script>
-  <!-- Custom JavaScript -->
-  <script src="script.js"></script>
-</body>
-
+    <!-- Bootstrap JavaScript -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+      integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+  </body>
 </html>
