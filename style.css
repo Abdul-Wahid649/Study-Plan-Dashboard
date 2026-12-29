@@ -20,3 +20,15 @@ html {
 #study-progress {
   scroll-margin-top: 20px;
 }
+
+/* Mobile Sticky Navbar */
+@media (max-width: 767.98px) {
+  .mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: #f8f9fa;
+    padding: 12px 0;
+    margin-bottom: 16px;
+  }
+}
